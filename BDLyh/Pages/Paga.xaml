@@ -1,0 +1,123 @@
+﻿<Page x:Class="BDLyh.Paga"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BDLyh"
+      xmlns:converters="clr-namespace:BDLyh.Converters"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      mc:Ignorable="d" 
+      Height="450"
+      Width="900"
+      DataContext="{Binding RelativeSource={RelativeSource Self}}"
+      Title="Paga">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Style="{StaticResource ButtonPanelStyle}">
+            <Button Style="{StaticResource AddButton}" Click="go_form">Добавить</Button>
+            <Button Style="{StaticResource AddButton}" Click="go_rols">Роли</Button>
+            <Button Style="{StaticResource DeleteButton}" Click="Button_Click">Удалить</Button>
+            
+        </StackPanel>
+        <StackPanel Grid.Column="1" Style="{StaticResource ButtonPanelStyle}">
+            <Button Style="{StaticResource AddButton}" Click="go_group">Группы интересов</Button>
+            <Button Style="{StaticResource AddButton}" Click="go_addgroup">Добавить группу</Button>
+        </StackPanel>
+        <ListView Grid.Row="1" 
+                  ItemsSource="{Binding service.Students}"
+                  MouseDoubleClick="Edit"
+                  SelectedItem="{Binding student}">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock>
+                                <Run Text="Логин: "/>
+                                <Run Text="{Binding Login}"/>
+                            </TextBlock>
+                            <TextBlock >
+                                 <Run Text="Имя: "/>
+                                <Run Text="{Binding Name}"/>
+                            </TextBlock>
+                            <TextBlock>
+                                 <Run Text="Email: "/>
+                                <Run Text="{Binding Email}"/>
+                            </TextBlock>
+                            <TextBlock>
+                                 <Run Text="Дата рож: "/>
+                                <Run Text="{Binding Birthday, StringFormat={}{0:dd:MM.yyyy}}"/>
+                            </TextBlock>
+                            <TextBlock>
+                                <Run Text="Рол: "/>
+                                <Run Text="{Binding Role.Title}"/>
+                            </TextBlock>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock>Профиль</TextBlock>
+                            <TextBlock>
+                             <Run Text="Номер телефона: "/>
+                             <Run Text="{Binding User.Phone}"/>
+                            </TextBlock>
+                            <TextBlock>
+                             <Run Text="Био: "/>
+                             <Run Text="{Binding User.Bio}"/>
+                            </TextBlock>
+                            <TextBlock>
+                            <Image>
+                              <Image.Source>
+                                 <Binding Path="User.AvatarUrl" UpdateSourceTrigger="LostFocus">
+                                   <Binding.Converter>
+                                     <converters:imag/>
+                                    </Binding.Converter>
+                                 </Binding>
+                               </Image.Source>
+                            </Image>
+                            </TextBlock>
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <ListView Grid.Row="1" 
+                  Grid.Column="1"
+                  ItemsSource="{Binding SelectedGroups}"
+                  MouseDoubleClick="EditGroup">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+
+                    <StackPanel>
+                        <TextBlock>
+                                <Run Text="Группа: "/>
+                                <Run Text="{Binding InterestGroup.Title}"/>
+                        </TextBlock>
+                        <TextBlock>
+                                <Run Text="Дата вступления: "/>
+                                <Run Text="{Binding JoinedAt, StringFormat={}{0:dd.MM.yyyy HH:mm}}"/>
+                        </TextBlock>
+                        <TextBlock>
+                                <Run Text="Статус: "/>
+                                <Run Text="{Binding IsModerator, StringFormat='{}{0:Модератор;;Участник}'}"/>
+                        </TextBlock>
+                        <TextBlock>
+                                <Run Text="Описание группы: "/>
+                                <Run Text="{Binding InterestGroup.Description}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

@@ -1,0 +1,42 @@
+﻿<Page x:Class="BDLyh.Pages.InterestedGroup"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BDLyh.Pages"
+      Height="450"
+      Width="800"
+      Title="InterestedGroup">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Style="{StaticResource ButtonPanelStyle}">
+            <Button Style="{StaticResource AddButton}" Click="Button_Click_1"/>
+            <Button Style="{StaticResource DeleteButton}" Click="Button_Click_2"/>
+            <Button Style="{StaticResource BackButton}" Click="Button_Click"/>
+            <Button Style="{StaticResource AddButton}" Click="AddMember_Click">Добавить в группу</Button>
+            <Button Style="{StaticResource AddButton}" Click="ucha_Click">Участники</Button>
+        </StackPanel>
+        <StackPanel Grid.Row="1">
+            <ListView  ItemsSource="{Binding Service.InterestGroups}"
+                       SelectedItem="{Binding CurrentGroup}"
+                       MouseDoubleClick="Edit_Click"
+                       >
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock>
+                         <Run Text="Группа:"/>
+                         <Run Text="{Binding Title}"/>
+                         <Run Text="Id:"/>
+                         <Run Text="{Binding Id}"/>
+                         <Run Text="{Binding Description}"/>
+                        </TextBlock>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackPanel>
+    </Grid>
+</Page>

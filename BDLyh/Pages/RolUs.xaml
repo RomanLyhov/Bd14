@@ -1,0 +1,45 @@
+﻿<Page x:Class="BDLyh.Pages.RolUs"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+       xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:local="clr-namespace:BDLyh.Pages"
+      mc:Ignorable="d" 
+      Height="450" 
+      Width="500"
+      Title="RolUs">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition/>
+            <RowDefinition Height="70"/>
+        </Grid.RowDefinitions>
+        <materialDesign:Card Grid.Row="0">
+            <StackPanel>
+                <TextBlock Text="Текущая роль" 
+                  Style="{StaticResource MaterialDesignCaptionTextBlock}"/>
+                <TextBlock Text="{Binding Title}"
+                  Style="{StaticResource MaterialDesignHeadline6TextBlock}"/>
+            </StackPanel>
+        </materialDesign:Card>
+        <StackPanel Grid.Row="2" Style="{StaticResource DefaultStyle1}">
+            <Button Style="{StaticResource BackButton1}" Click="back">Назад</Button>
+        </StackPanel>
+        <ListView Grid.Row="1" ItemsSource="{Binding Students}">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock>
+                     <Run Text="Имя:"/>
+                     <Run Text="{Binding Name}"/>
+                     <Run Text="Логин:"/>
+                     <Run Text="{Binding Login}"/>
+                     <Run Text="Email:"/>
+                     <Run Text="{Binding Email}"/>
+                    </TextBlock>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

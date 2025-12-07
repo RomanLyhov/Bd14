@@ -1,0 +1,116 @@
+﻿<Page x:Class="BDLyh.Pages.UserGroups"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:converters="clr-namespace:BDLyh.Converters"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:local="clr-namespace:BDLyh.Pages"
+      Height="450"
+      Width="800"
+      Title="UserGroups">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Style="{StaticResource ButtonPanelStyle}">
+            <Button Content="Назад" Click="Back_Click" Style="{StaticResource BackButton}"/>
+        </StackPanel>
+
+        <ListView Grid.Row="1" 
+                  ItemsSource="{Binding service.UserInterestGroups}"
+                  MouseDoubleClick="Edit"
+                  SelectedItem="{Binding selectedUserGroup}">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock>
+                                <Run Text="Логин: "/>
+                                <Run Text="{Binding User.Student.Login}"/>
+                            </TextBlock>
+                            <TextBlock>
+                                 <Run Text="Имя: "/>
+                                <Run Text="{Binding User.Student.Name}"/>
+                            </TextBlock>
+                            <TextBlock>
+                                 <Run Text="Email: "/>
+                                <Run Text="{Binding User.Student.Email}"/>
+                            </TextBlock>
+                            <TextBlock>
+                                 <Run Text="Дата рожд: "/>
+                                <Run Text="{Binding User.Student.Birthday, StringFormat={}{0:dd.MM.yyyy}}"/>
+                            </TextBlock>
+                            <TextBlock>
+                                <Run Text="Роль: "/>
+                                <Run Text="{Binding User.Student.Role.Title}"/>
+                            </TextBlock>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock>Профиль</TextBlock>
+                            <TextBlock>
+                             <Run Text="Номер телефона: "/>
+                             <Run Text="{Binding User.Phone}"/>
+                            </TextBlock>
+                            <TextBlock>
+                             <Run Text="Био: "/>
+                             <Run Text="{Binding User.Bio}"/>
+                            </TextBlock>
+                            <TextBlock>
+                            <Image>
+                              <Image.Source>
+                                 <Binding Path="User.AvatarUrl" UpdateSourceTrigger="LostFocus">
+                                   <Binding.Converter>
+                                     <converters:imag/>
+                                    </Binding.Converter>
+                                 </Binding>
+                               </Image.Source>
+                            </Image>
+                            </TextBlock>
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <ListView Grid.Row="1" 
+                  Grid.Column="1"
+                  ItemsSource="{Binding UserGroupsList}"
+                  MouseDoubleClick="Edit">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <TextBlock>
+                            <Run Text="Группа: "/>
+                            <Run Text="{Binding InterestGroup.Title}"/>
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Text="Дата вступления: "/>
+                            <Run Text="{Binding JoinedAt, StringFormat={}{0:dd.MM.yyyy HH:mm}}"/>
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Text="Статус: "/>
+                            <Run Text="{Binding IsModerator, StringFormat='{}{0:Модератор;;Участник}'}"/>
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Text="Описание группы: "/>
+                            <Run Text="{Binding InterestGroup.Description}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>
